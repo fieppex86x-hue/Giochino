@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Triple Triad Deluxe - Regole Avanzate</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎴 TRIPLE TRIAD DELUXE 🎴</h1>
+        
+        <!-- Pannello regole compatto -->
+        <div class="rules-panel">
+            <div class="rules-toggle">
+                <label class="rule-toggle">
+                    <input type="checkbox" id="rule-same" checked>
+                    <span>SAME</span>
+                </label>
+                <label class="rule-toggle">
+                    <input type="checkbox" id="rule-plus" checked>
+                    <span>PLUS</span>
+                </label>
+                <label class="rule-toggle">
+                    <input type="checkbox" id="rule-elemental" checked>
+                    <span>ELEMENTAL</span>
+                </label>
+                <label class="rule-toggle">
+                    <input type="checkbox" id="rule-combo" checked>
+                    <span>COMBO</span>
+                </label>
+                <button id="apply-rules" class="small-btn">Applica</button>
+                <button id="ai-difficulty" class="small-btn">🤖 Normale</button>
+            </div>
+        </div>
+
+        <!-- Status partita compatto -->
+        <div class="game-status">
+            <div class="player-info">
+                <strong>🎮 Giocatore 1</strong>
+                <div class="score" id="player1-score">5</div>
+            </div>
+            <div class="turn-indicator" id="turn-indicator">
+                Turno Giocatore 1
+            </div>
+            <div class="player-info">
+                <strong>🤖 Giocatore 2</strong>
+                <div class="score" id="player2-score">5</div>
+            </div>
+        </div>
+
+        <!-- Griglia di gioco compatta -->
+        <div class="game-board" id="game-board"></div>
+
+        <!-- Mani dei giocatori compatte -->
+        <div class="hands-container">
+            <div class="hand">
+                <h4>📖 La tua Mano</h4>
+                <div class="cards-hand" id="player1-hand"></div>
+            </div>
+            <div class="hand">
+                <h4>🃟 Mano Avversario</h4>
+                <div class="cards-hand" id="player2-hand"></div>
+            </div>
+        </div>
+
+        <!-- Log compatto -->
+        <div class="game-log" id="game-log">
+            <div class="log-content" id="log-content">
+                <div>🎮 Partita iniziata!</div>
+            </div>
+        </div>
+
+        <button id="reset-btn" class="reset-btn">🔄 Nuova Partita</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 10px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+/* Pannello regole compatto */
+.rules-panel {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.rules-toggle {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.rule-toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 0.85em;
+}
+
+.rule-toggle input {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.small-btn {
+    padding: 4px 12px;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85em;
+}
+
+.small-btn:hover {
+    transform: scale(1.02);
+}
+
+/* Status partita compatto */
+.game-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    color: white;
+}
+
+.player-info {
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.player-info .score {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.turn-indicator {
+    font-size: 0.9em;
+    font-weight: bold;
+    padding: 5px 10px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+}
+
+/* Griglia di gioco compatta */
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #2c3e50;
+    border-radius: 10px;
+    aspect-ratio: 1 / 1;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.board-cell {
+    background: #ecf0f1;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    aspect-ratio: 3 / 4;
+}
+
+.board-cell:hover:not(.occupied) {
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Carte sulla board */
+.card-on-board {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    font-size: 0.7em;
+}
+
+.card-player1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid #4a90e2;
+}
+
+.card-player2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border: 2px solid #e74c3c;
+}
+
+.card-values {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1em;
+}
+
+.top-value, .bottom-value {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.card-name {
+    text-align: center;
+    font-size: 0.65em;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+.card-element {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 0.9em;
+}
+
+/* Mani dei giocatori compatte */
+.hands-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.hand {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.hand h4 {
+    margin-bottom: 6px;
+    color: #333;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.cards-hand {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-height: 100px;
+}
+
+.card-in-hand {
+    width: 65px;
+    height: 85px;
+    background: white;
+    border-radius: 6px;
+    padding: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    position: relative;
+    font-size: 0.7em;
+}
+
+.card-in-hand:hover:not(.disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+.card-in-hand.selected {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 2px #4CAF50;
+}
+
+.card-in-hand.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.card-element-hand {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 0.9em;
+}
+
+.card-preview-values {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0;
+    font-weight: bold;
+}
+
+.preview-top, .preview-bottom {
+    text-align: center;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+/* Log compatto */
+.game-log {
+    background: #2c3e50;
+    border-radius: 8px;
+    padding: 8px;
+    margin-top: 15px;
+}
+
+.log-content {
+    background: #1a252f;
+    padding: 5px;
+    border-radius: 5px;
+    height: 60px;
+    overflow-y: auto;
+    font-size: 0.75em;
+    color: #ecf0f1;
+}
+
+.log-content div {
+    margin: 2px 0;
+    padding: 2px;
+    border-left: 2px solid #667eea;
+    padding-left: 5px;
+}
+
+/* Pulsante reset */
+.reset-btn {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    margin: 15px auto 0;
+    padding: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.reset-btn:hover {
+    transform: scale(1.02);
+}
+
+/* Animazioni */
+@keyframes flip {
+    0% { transform: scaleX(1); }
+    50% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+.flip-animation {
+    animation: flip 0.3s ease-in-out;
+}
+
+.capture-animation {
+    animation: shake 0.2s ease-in-out;
+}
+
+/* Responsive per mobile */
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .card-in-hand {
+        width: 55px;
+        height: 75px;
+        font-size: 0.6em;
+    }
+    
+    .card-on-board {
+        font-size: 0.6em;
+        padding: 3px;
+    }
+    
+    .top-value, .bottom-value {
+        font-size: 1em;
+    }
+    
+    .rule-toggle span {
+        font-size: 0.75em;
+    }
+    
+    .small-btn {
+        font-size: 0.75em;
+        padding: 3px 8px;
+    }
+}
